@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mannat Rajput | Portfolio</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Poppins', sans-serif; }
+body { background:white; color:white; text-align:center; }
+.hero { padding:60px 20px; background:black; }
+.hero h3 { color:#00aaff; letter-spacing:3px; }
+.profile-pic {
+  width:200px; height:200px; border-radius:50%;
+  object-fit:cover; border:5px solid #00aaff;
+  margin:20px 0; box-shadow:0 0 30px #00aaff;
+}
+.hero h1 { font-size:38px; margin:10px 0; color:white; }
+.hero h1 span { color:#00aaff; }
+.typing { font-size:22px; color:#00aaff; height:30px; margin:10px 0; font-weight:bold; }
+.btn { display:inline-block; margin-top:15px; padding:12px 25px;
+  background:#00aaff; color:black; font-weight:bold; text-decoration:none; border-radius:30px; }
+.section { padding:40px 20px; max-width:800px; margin:auto; text-align:left; }
+.section h2 { text-align:center; color:#00aaff; margin-bottom:20px; font-size:28px; }
+.info-box { background:#0a0a0a; border:1px solid #00aaff; padding:20px; border-radius:15px; line-height:2; }
+.info-box b { color:#00aaff; }
+.skills { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+.skill { background:#0a0a0a; padding:12px 20px; border-radius:30px; border:1px solid #00aaff; color:white; }
+.contact { background:#0a0a0a; border:1px solid #00aaff; padding:30px; border-radius:15px; text-align:center; line-height:2.2; }
+.contact a { color:#00aaff; text-decoration:none; }
+footer { padding:20px; color:#888; font-size:14px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h3>WELCOME TO MY PORTFOLIO</h3>
+  <img src="mannat.jpg" class="profile-pic" alt="Mannat Rajput">
+  <h1>I'm <span>Mannat Rajput</span></h1>
+  <div class="typing">I am <span id="typing-text"></span><span style="color:white;">|</span></div>
+  <a href="#contact" class="btn">Hire Me</a>
+</div>
+
+<div class="section">
+  <h2>About Me</h2>
+  <p style="line-height:1.8; text-align:center; color:black;">
+    I'm a Graphic Designer. I make beautiful designs like Logos, Posters and much more.
+    I also design and build Websites. I love to turn ideas into creative and clean designs.
+  </p>
+  <br>
+  <div class="info-box">
+    <b>Website:</b> mannatwebdev.github.io <br>
+    <b>Email:</b> mannatrajpoot59@gmail.com <br>
+    <b>Instagram:</b> @mannatrajpoot.design
+  </div>
+</div>
+
+<div class="section">
+  <h2>My Skills</h2>
+  <div class="skills">
+    <div class="skill">Canva</div>
+    <div class="skill">Figma</div>
+    <div class="skill">Webflow</div>
+    <div class="skill">WordPress</div>
+    <div class="skill">GitHub</div>
+  </div>
+</div>
+
+<div class="section" id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact">
+    <h3 style="color:#00aaff;">Let's Work Together!</h3>
+    <p>Have a project in mind? Let's talk!</p>
+    <b>Email:</b> mannatrajpoot59@gmail.com <br>
+    <b>Instagram:</b> <a href="https://instagram.com/mannatrajpoot.designs">@mannatrajpoot.designs</a> <br>
+    <b>Website:</b> <a href="https://mannatwebdev.github.io">mannatwebdev.github.io</a>
+  </div>
+</div>
+
+<footer>© 2026 Mannat Rajput | All Rights Reserved</footer>
+
+<script>
+const words = ["Graphic Designer", "Web Designer", "Web Developer"];
+let i = 0, j = 0, isDeleting = false;
+function type() {
+  let current = words[i];
+  let text = current.substring(0, j);
+  document.getElementById("typing-text").textContent = text;
+  if (!isDeleting) {
+    j++;
+    if (j > current.length) { isDeleting = true; setTimeout(type, 1200); return; }
+  } else {
+    j--;
+    if (j === 0) { isDeleting = false; i = (i + 1) % words.length; }
+  }
+  setTimeout(type, isDeleting ? 50 : 100);
+}
+type();
+</script>
+
+</body>
+</html>
